@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COFEIDSTAT - Formulaire de Statistiques LBC/FT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cofeid-blue': '#1e3a8a',
+                        'cofeid-light-blue': '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dynamic-table-row {
+            transition: all 0.3s ease;
+        }
+
+        .dynamic-table-row:hover {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="mb-10 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <h1 class="text-3xl md:text-4xl font-bold text-cofeid-blue">COFEIDSTAT</h1>
+            </div>
+            <p class="text-gray-600 text-lg">Formulaire de collecte de statistiques pour la lutte contre le blanchiment
+                de capitaux et le financement du terrorisme</p>
+            <div class="w-24 h-1 bg-cofeid-light-blue mx-auto mt-4"></div>
+        </header>
+
+        <!-- Progress Steps -->
+        <div class="mb-10">
+            <div class="flex justify-between items-center mb-4">
+                <div class="step-container flex items-center">
+                    <div
+                        class="step-circle w-8 h-8 rounded-full bg-cofeid-blue text-white flex items-center justify-center font-bold step-1">
+                        1</div>
+                    <div class="ml-2 text-sm font-medium">Législations</div>
+                </div>
+                <div class="h-1 flex-1 mx-2 bg-gray-300"></div>
+                <div class="step-container flex items-center">
+                    <div
+                        class="step-circle w-8 h-8 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center font-bold step-2">
+                        2</div>
+                    <div class="ml-2 text-sm font-medium">Formations</div>
+                </div>
+                <div class="h-1 flex-1 mx-2 bg-gray-300"></div>
+                <div class="step-container flex items-center">
+                    <div
+                        class="step-circle w-8 h-8 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center font-bold step-3">
+                        3</div>
+                    <div class="ml-2 text-sm font-medium">Sensibilisation</div>
+                </div>
+                <div class="h-1 flex-1 mx-2 bg-gray-300"></div>
+                <div class="step-container flex items-center">
+                    <div
+                        class="step-circle w-8 h-8 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center font-bold step-4">
+                        4</div>
+                    <div class="ml-2 text-sm font-medium">Infractions</div>
+                </div>
+                <div class="h-1 flex-1 mx-2 bg-gray-300"></div>
+                <div class="step-container flex items-center">
+                    <div
+                        class="step-circle w-8 h-8 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center font-bold step-5">
+                        5</div>
+                    <div class="ml-2 text-sm font-medium">Enquêtes</div>
+                </div>
+                <div class="h-1 flex-1 mx-2 bg-gray-300"></div>
+                <div class="step-container flex items-center">
+                    <div
+                        class="step-circle w-8 h-8 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center font-bold step-6">
+                        6</div>
+                    <div class="ml-2 text-sm font-medium">Coopération</div>
+                </div>
+                <div class="h-1 flex-1 mx-2 bg-gray-300"></div>
+                <div class="step-container flex items-center">
+                    <div
+                        class="step-circle w-8 h-8 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center font-bold step-7">
+                        7</div>
+                    <div class="ml-2 text-sm font-medium">Assistance</div>
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-500">Étape <span id="current-step">1</span> sur 7</div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+            <!-- Step 1: Principales législations et mesures -->
+            <div id="step-1" class="form-step active">
+                <h2 class="text-2xl font-bold text-cofeid-blue mb-2">1. PRINCIPALES LÉGISLATIONS ET MESURES</h2>
+                <p class="text-gray-600 mb-6">Tableau dynamique pour les législations et mesures adoptées</p>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-gray-200 border">
+                        <thead class="bg-cofeid-blue text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Principales législations et mesures
+                                </th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Nature et date d'adoption ou de
+                                    signature</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Impact de mise en œuvre de la LBC/FT
+                                </th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="legislation-table-body" class="divide-y divide-gray-200">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" onclick="addLegislationRow()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Ajouter une législation
+                </button>
+            </div>
+
+            <!-- Step 2: Formation et atelier de renforcement des capacités -->
+            <div id="step-2" class="form-step">
+                <h2 class="text-2xl font-bold text-cofeid-blue mb-2">2. FORMATION ET ATELIER DE RENFORCEMENT DES
+                    CAPACITÉS</h2>
+                <p class="text-gray-600 mb-6">Tableau dynamique pour les formations et ateliers organisés</p>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-gray-200 border">
+                        <thead class="bg-cofeid-blue text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Date</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Lieu</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Thème</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Nombre de participants</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="training-table-body" class="divide-y divide-gray-200">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" onclick="addTrainingRow()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Ajouter une formation
+                </button>
+            </div>
+
+            <!-- Step 3: Actions de sensibilisation et de plaidoyer -->
+            <div id="step-3" class="form-step">
+                <h2 class="text-2xl font-bold text-cofeid-blue mb-2">3. ACTIONS DE SENSIBILISATION ET DE PLAIDOYER</h2>
+                <p class="text-gray-600 mb-6">Tableau dynamique pour les activités de sensibilisation</p>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-gray-200 border">
+                        <thead class="bg-cofeid-blue text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Principales activités</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Lieu</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Date</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="awareness-table-body" class="divide-y divide-gray-200">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" onclick="addAwarenessRow()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Ajouter une action
+                </button>
+            </div>
+
+            <!-- Step 4: Statistiques d'infractions enregistrées par organisme -->
+            <div id="step-4" class="form-step">
+                <h2 class="text-2xl font-bold text-cofeid-blue mb-2">4. STATISTIQUES D'INFRACTIONS ENREGISTRÉES PAR
+                    ORGANISME</h2>
+                <p class="text-gray-600 mb-6">Tableau dynamique pour les infractions enregistrées par trimestre</p>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-2">Sélectionnez une infraction existante ou
+                        ajoutez-en une nouvelle :</label>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button type="button" onclick="selectInfraction('Corruption et pot de vin')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-sm">Corruption
+                            et pot de vin</button>
+                        <button type="button" onclick="selectInfraction('Trafic de drogue')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-sm">Trafic de
+                            drogue</button>
+                        <button type="button"
+                            onclick="selectInfraction('Traite des êtres humains et trafic illicite de migrants')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-sm">Traite des
+                            êtres humains</button>
+                        <button type="button" onclick="selectInfraction('Blanchiment de capitaux')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-sm">Blanchiment
+                            de capitaux</button>
+                        <button type="button" onclick="selectInfraction('Terrorisme et financement du terrorisme')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-sm">Terrorisme
+                            et financement</button>
+                        <button type="button" onclick="selectInfraction('Fraude')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-sm">Fraude</button>
+                    </div>
+
+                    <div class="flex">
+                        <input type="text" id="new-infraction" placeholder="Ajouter une nouvelle infraction"
+                            class="flex-grow border border-gray-300 rounded-l-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue">
+                        <button type="button" onclick="addCustomInfraction()"
+                            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md">Ajouter</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-gray-200 border">
+                        <thead class="bg-cofeid-blue text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Infractions</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Trimestre 1 - Janvier</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Trimestre 1 - Février</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Trimestre 1 - Mars</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="infractions-table-body" class="divide-y divide-gray-200">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Step 5: Statistiques relatives aux enquêtes, poursuites et condamnations -->
+            <div id="step-5" class="form-step">
+                <h2 class="text-2xl font-bold text-cofeid-blue mb-2">5. STATISTIQUES RELATIVES AUX ENQUÊTES, POURSUITES
+                    ET CONDAMNATIONS</h2>
+                <p class="text-gray-600 mb-6">Tableau dynamique pour les statistiques judiciaires par trimestre</p>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-2">Sélectionnez un domaine existant ou ajoutez-en
+                        un nouveau :</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                        <button type="button" onclick="selectDomain('Nombre total d\'Enquêtes ouvertes pour BC/FT')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-md text-sm text-left">Nombre
+                            total d'Enquêtes ouvertes pour BC/FT</button>
+                        <button type="button" onclick="selectDomain('Nombre de poursuites pour BC/FT')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-md text-sm text-left">Nombre
+                            de poursuites pour BC/FT</button>
+                        <button type="button" onclick="selectDomain('Nombre de condamnations pour BC/FT')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-md text-sm text-left">Nombre
+                            de condamnations pour BC/FT</button>
+                        <button type="button"
+                            onclick="selectDomain('Nombre de demandes de renseignement reçues pour BC/FT')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-md text-sm text-left">Nombre
+                            de demandes de renseignement reçues</button>
+                        <button type="button"
+                            onclick="selectDomain('Nombre de demandes de renseignement émises pour BC/FT')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-md text-sm text-left">Nombre
+                            de demandes de renseignement émises</button>
+                        <button type="button" onclick="selectDomain('Nombre de dossiers traités')"
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-2 rounded-md text-sm text-left">Nombre
+                            de dossiers traités</button>
+                    </div>
+
+                    <div class="flex">
+                        <input type="text" id="new-domain" placeholder="Ajouter un nouveau domaine"
+                            class="flex-grow border border-gray-300 rounded-l-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue">
+                        <button type="button" onclick="addCustomDomain()"
+                            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md">Ajouter</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-gray-200 border">
+                        <thead class="bg-cofeid-blue text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Domaines</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Trimestre 1 - Janvier</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Trimestre 1 - Février</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Trimestre 1 - Mars</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investigations-table-body" class="divide-y divide-gray-200">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Step 6: Coopération internationale -->
+            <div id="step-6" class="form-step">
+                <h2 class="text-2xl font-bold text-cofeid-blue mb-2">6. COOPÉRATION INTERNATIONALE</h2>
+                <p class="text-gray-600 mb-6">Tableau dynamique pour les demandes de coopération internationale</p>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-gray-200 border">
+                        <thead class="bg-cofeid-blue text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Demandes émises ou reçues</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Nature</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Pays</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cooperation-table-body" class="divide-y divide-gray-200">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" onclick="addCooperationRow()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Ajouter une demande
+                </button>
+            </div>
+
+            <!-- Step 7: Expression de besoin en assistance technique -->
+            <div id="step-7" class="form-step">
+                <h2 class="text-2xl font-bold text-cofeid-blue mb-2">7. EXPRESSION DE BESOIN EN ASSISTANCE TECHNIQUE
+                </h2>
+                <p class="text-gray-600 mb-6">Tableau dynamique pour les besoins en assistance technique</p>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full divide-y divide-gray-200 border">
+                        <thead class="bg-cofeid-blue text-white">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Domaine d'assistance technique</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Assistance requise spécifique</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Impact attendu sur le régime de
+                                    LBC/FT</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assistance-table-body" class="divide-y divide-gray-200">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" onclick="addAssistanceRow()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Ajouter un besoin
+                </button>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div
+                class="flex flex-col sm:flex-row justify-between items-center mt-10 pt-6 border-t border-gray-200 gap-4">
+                <!-- Previous Button -->
+                <button type="button" onclick="previousStep()"
+                    class="group bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-700 px-6 py-3 rounded-md font-medium flex items-center transition-all duration-200 ease-in-out transform hover:-translate-x-1 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0"
+                    aria-label="Go to previous step" id="previous-btn">
+                    <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform duration-200"></i>
+                    Précédent
+                </button>
+
+                <div class="flex flex-wrap justify-center sm:justify-end gap-3">
+                    <!-- Save Button (Secondary Action) -->
+                    <button type="button" onclick="saveForm()"
+                        class="bg-emerald-100 hover:bg-emerald-200 active:bg-emerald-300 text-emerald-700 border border-emerald-200 px-5 py-3 rounded-md font-medium flex items-center transition-all duration-200 ease-in-out hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-opacity-50"
+                        aria-label="Save progress" id="save-btn">
+                        <i class="fas fa-save mr-2"></i>
+                        <span class="hidden xs:inline">Enregistrer</span>
+                        <span class="xs:hidden">Sauvegarder</span>
+                    </button>
+
+                    <!-- Next Button (Primary Action) -->
+                    <button type="button" onclick="nextStep()"
+                        class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 active:from-blue-800 active:to-blue-900 text-white px-6 py-3 rounded-md font-medium flex items-center transition-all duration-200 ease-in-out transform hover:translate-x-1 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 shadow-sm"
+                        aria-label="Continue to next step" id="next-btn">
+                        <span class="mr-2">Suivant</span>
+                        <i
+                            class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-200"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress indicator (optional enhancement) -->
+            <div class="mt-2 text-center sm:text-right text-sm text-gray-500">
+                <span id="current-step">Étape 1</span> sur <span id="total-steps">5</span>
+            </div>
+        </div>
+
+        <!-- Saved Data Section -->
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-cofeid-blue mb-4">Données Enregistrées</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 border">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Section</th>
+                            <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Nombre d'entrées</th>
+                            <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saved-data-body" class="divide-y divide-gray-200">
+                        <!-- Saved data will be displayed here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4 flex space-x-4">
+                <button type="button" onclick="exportData()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-download mr-2"></i> Exporter les données
+                </button>
+                <button type="button" onclick="clearAllData()"
+                    class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-trash mr-2"></i> Effacer toutes les données
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-12">
+            <p>COFEIDSTAT - Formulaire de collecte de statistiques LBC/FT</p>
+            <p class="mt-2">© 2025 CENTIF-TG. Tous droits réservés.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Application state
+        let currentStep = 1;
+        const totalSteps = 7;
+
+        // Initialize tables with sample data or from localStorage
+        document.addEventListener('DOMContentLoaded', function () {
+            loadFormData();
+            updateProgress();
+            updateSavedDataDisplay();
+
+            // Add initial rows to each table if empty
+            if (document.getElementById('legislation-table-body').children.length === 0) {
+                addLegislationRow();
+            }
+            if (document.getElementById('training-table-body').children.length === 0) {
+                addTrainingRow();
+            }
+            if (document.getElementById('awareness-table-body').children.length === 0) {
+                addAwarenessRow();
+            }
+            if (document.getElementById('infractions-table-body').children.length === 0) {
+                // Add some sample infractions
+                selectInfraction('Blanchiment de capitaux');
+                selectInfraction('Fraude');
+            }
+            if (document.getElementById('investigations-table-body').children.length === 0) {
+                // Add some sample domains
+                selectDomain('Nombre total d\'Enquêtes ouvertes pour BC/FT');
+                selectDomain('Nombre de condamnations pour BC/FT');
+            }
+            if (document.getElementById('cooperation-table-body').children.length === 0) {
+                addCooperationRow();
+            }
+            if (document.getElementById('assistance-table-body').children.length === 0) {
+                addAssistanceRow();
+            }
+        });
+
+        // Step Navigation
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                updateProgress();
+                saveFormData(); // Auto-save when moving between steps
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('current-step').textContent = currentStep;
+
+            // Reset all steps to default state
+            document.querySelectorAll('.step-circle').forEach(circle => {
+                circle.classList.remove('bg-cofeid-blue', 'text-white', 'bg-green-500');
+                circle.classList.add('bg-gray-300', 'text-gray-700');
+            });
+
+            // Update progress lines
+            document.querySelectorAll('.h-1.bg-gray-300').forEach(line => {
+                line.classList.remove('bg-green-500');
+                line.classList.add('bg-gray-300');
+            });
+
+            // Color completed steps and lines
+            for (let i = 1; i <= totalSteps; i++) {
+                const circle = document.querySelector(`.step-${i}`);
+
+                if (i < currentStep) {
+                    // Step is completed
+                    circle.classList.remove('bg-gray-300', 'text-gray-700');
+                    circle.classList.add('bg-green-500', 'text-white');
+
+                    // Color the line before this step
+                    const lineBefore = circle.closest('.step-container').previousElementSibling;
+                    if (lineBefore && lineBefore.classList.contains('h-1')) {
+                        lineBefore.classList.remove('bg-gray-300');
+                        lineBefore.classList.add('bg-green-500');
+                    }
+                } else if (i === currentStep) {
+                    // Current step
+                    circle.classList.remove('bg-gray-300', 'text-gray-700', 'bg-green-500');
+                    circle.classList.add('bg-cofeid-blue', 'text-white');
+                }
+            }
+        }
+
+        // Table Functions for Step 1
+        function addLegislationRow() {
+            const tableBody = document.getElementById('legislation-table-body');
+            const rowId = 'legislation-' + Date.now();
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.className = 'dynamic-table-row';
+            row.innerHTML = `
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Législation ou mesure">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nature et date">
+                </td>
+                <td class="px-4 py-3">
+                    <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" rows="2" placeholder="Impact sur la LBC/FT"></textarea>
+                </td>
+                <td class="px-4 py-3">
+                    <button type="button" onclick="removeRow('${rowId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+        // Table Functions for Step 2
+        function addTrainingRow() {
+            const tableBody = document.getElementById('training-table-body');
+            const rowId = 'training-' + Date.now();
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.className = 'dynamic-table-row';
+            row.innerHTML = `
+                <td class="px-4 py-3">
+                    <input type="date" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Lieu">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Thème">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nombre" min="0">
+                </td>
+                <td class="px-4 py-3">
+                    <button type="button" onclick="removeRow('${rowId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+        // Table Functions for Step 3
+        function addAwarenessRow() {
+            const tableBody = document.getElementById('awareness-table-body');
+            const rowId = 'awareness-' + Date.now();
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.className = 'dynamic-table-row';
+            row.innerHTML = `
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Activité">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Lieu">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="date" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue">
+                </td>
+                <td class="px-4 py-3">
+                    <button type="button" onclick="removeRow('${rowId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+        // Table Functions for Step 4
+        function selectInfraction(infraction) {
+            const tableBody = document.getElementById('infractions-table-body');
+            const rowId = 'infraction-' + Date.now();
+
+            // Check if this infraction already exists
+            const existingRows = tableBody.querySelectorAll('tr');
+            for (let row of existingRows) {
+                const firstCell = row.querySelector('td');
+                if (firstCell && firstCell.textContent.trim() === infraction) {
+                    alert('Cette infraction est déjà dans le tableau.');
+                    return;
+                }
+            }
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.className = 'dynamic-table-row';
+            row.innerHTML = `
+                <td class="px-4 py-3 font-medium">${infraction}</td>
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nombre" min="0">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nombre" min="0">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nombre" min="0">
+                </td>
+                <td class="px-4 py-3">
+                    <button type="button" onclick="removeRow('${rowId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+        function addCustomInfraction() {
+            const newInfractionInput = document.getElementById('new-infraction');
+            const infraction = newInfractionInput.value.trim();
+
+            if (infraction) {
+                selectInfraction(infraction);
+                newInfractionInput.value = '';
+            } else {
+                alert('Veuillez entrer une infraction.');
+            }
+        }
+
+        // Table Functions for Step 5
+        function selectDomain(domain) {
+            const tableBody = document.getElementById('investigations-table-body');
+            const rowId = 'domain-' + Date.now();
+
+            // Check if this domain already exists
+            const existingRows = tableBody.querySelectorAll('tr');
+            for (let row of existingRows) {
+                const firstCell = row.querySelector('td');
+                if (firstCell && firstCell.textContent.trim() === domain) {
+                    alert('Ce domaine est déjà dans le tableau.');
+                    return;
+                }
+            }
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.className = 'dynamic-table-row';
+            row.innerHTML = `
+                <td class="px-4 py-3 font-medium">${domain}</td>
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nombre" min="0">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nombre" min="0">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nombre" min="0">
+                </td>
+                <td class="px-4 py-3">
+                    <button type="button" onclick="removeRow('${rowId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+        function addCustomDomain() {
+            const newDomainInput = document.getElementById('new-domain');
+            const domain = newDomainInput.value.trim();
+
+            if (domain) {
+                selectDomain(domain);
+                newDomainInput.value = '';
+            } else {
+                alert('Veuillez entrer un domaine.');
+            }
+        }
+
+        // Table Functions for Step 6
+        function addCooperationRow() {
+            const tableBody = document.getElementById('cooperation-table-body');
+            const rowId = 'cooperation-' + Date.now();
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.className = 'dynamic-table-row';
+            row.innerHTML = `
+                <td class="px-4 py-3">
+                    <select class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue">
+                        <option value="émise">Demande émise</option>
+                        <option value="reçue">Demande reçue</option>
+                    </select>
+                </td>
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Nature de la demande">
+                </td>
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Pays">
+                </td>
+                <td class="px-4 py-3">
+                    <button type="button" onclick="removeRow('${rowId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+        // Table Functions for Step 7
+        function addAssistanceRow() {
+            const tableBody = document.getElementById('assistance-table-body');
+            const rowId = 'assistance-' + Date.now();
+
+            const row = document.createElement('tr');
+            row.id = rowId;
+            row.className = 'dynamic-table-row';
+            row.innerHTML = `
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" placeholder="Domaine d'assistance">
+                </td>
+                <td class="px-4 py-3">
+                    <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" rows="2" placeholder="Assistance spécifique requise"></textarea>
+                </td>
+                <td class="px-4 py-3">
+                    <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-cofeid-blue" rows="2" placeholder="Impact attendu"></textarea>
+                </td>
+                <td class="px-4 py-3">
+                    <button type="button" onclick="removeRow('${rowId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+        // Utility Functions
+        function removeRow(rowId) {
+            const row = document.getElementById(rowId);
+            if (row) {
+                row.remove();
+                saveFormData(); // Save after removal
+            }
+        }
+
+        // Data Storage Functions
+        function collectFormData() {
+            const formData = {
+                legislations: [],
+                trainings: [],
+                awareness: [],
+                infractions: [],
+                investigations: [],
+                cooperation: [],
+                assistance: [],
+                lastUpdated: new Date().toISOString()
+            };
+
+            // Collect data from Step 1
+            const legislationRows = document.querySelectorAll('#legislation-table-body tr');
+            legislationRows.forEach(row => {
+                const inputs = row.querySelectorAll('input, textarea');
+                if (inputs.length >= 3) {
+                    formData.legislations.push({
+                        legislation: inputs[0].value,
+                        natureDate: inputs[1].value,
+                        impact: inputs[2].value
+                    });
+                }
+            });
+
+            // Collect data from Step 2
+            const trainingRows = document.querySelectorAll('#training-table-body tr');
+            trainingRows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                if (inputs.length >= 4) {
+                    formData.trainings.push({
+                        date: inputs[0].value,
+                        lieu: inputs[1].value,
+                        theme: inputs[2].value,
+                        participants: inputs[3].value
+                    });
+                }
+            });
+
+            // Collect data from Step 3
+            const awarenessRows = document.querySelectorAll('#awareness-table-body tr');
+            awarenessRows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                if (inputs.length >= 3) {
+                    formData.awareness.push({
+                        activite: inputs[0].value,
+                        lieu: inputs[1].value,
+                        date: inputs[2].value
+                    });
+                }
+            });
+
+            // Collect data from Step 4
+            const infractionRows = document.querySelectorAll('#infractions-table-body tr');
+            infractionRows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 5) {
+                    const inputs = row.querySelectorAll('input');
+                    formData.infractions.push({
+                        infraction: cells[0].textContent.trim(),
+                        janvier: inputs[0]?.value || '',
+                        fevrier: inputs[1]?.value || '',
+                        mars: inputs[2]?.value || ''
+                    });
+                }
+            });
+
+            // Collect data from Step 5
+            const investigationRows = document.querySelectorAll('#investigations-table-body tr');
+            investigationRows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 5) {
+                    const inputs = row.querySelectorAll('input');
+                    formData.investigations.push({
+                        domaine: cells[0].textContent.trim(),
+                        janvier: inputs[0]?.value || '',
+                        fevrier: inputs[1]?.value || '',
+                        mars: inputs[2]?.value || ''
+                    });
+                }
+            });
+
+            // Collect data from Step 6
+            const cooperationRows = document.querySelectorAll('#cooperation-table-body tr');
+            cooperationRows.forEach(row => {
+                const inputs = row.querySelectorAll('input, select');
+                if (inputs.length >= 3) {
+                    formData.cooperation.push({
+                        type: inputs[0].value,
+                        nature: inputs[1].value,
+                        pays: inputs[2].value
+                    });
+                }
+            });
+
+            // Collect data from Step 7
+            const assistanceRows = document.querySelectorAll('#assistance-table-body tr');
+            assistanceRows.forEach(row => {
+                const inputs = row.querySelectorAll('input, textarea');
+                if (inputs.length >= 3) {
+                    formData.assistance.push({
+                        domaine: inputs[0].value,
+                        assistance: inputs[1].value,
+                        impact: inputs[2].value
+                    });
+                }
+            });
+
+            return formData;
+        }
+
+        function saveFormData() {
+            const formData = collectFormData();
+            localStorage.setItem('cofeidstat-form-data', JSON.stringify(formData));
+            updateSavedDataDisplay();
+
+            // Show a temporary success message
+            showNotification('Données enregistrées avec succès!', 'success');
+        }
+
+        function loadFormData() {
+            const savedData = localStorage.getItem('cofeidstat-form-data');
+            if (!savedData) return;
+
+            const formData = JSON.parse(savedData);
+
+            // Note: In a real application, we would repopulate all tables with saved data
+            // For simplicity, we're just updating the display
+            updateSavedDataDisplay();
+        }
+
+        function updateSavedDataDisplay() {
+            const savedData = localStorage.getItem('cofeidstat-form-data');
+            const tableBody = document.getElementById('saved-data-body');
+
+            if (!savedData) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="px-4 py-3 text-center text-gray-500">Aucune donnée enregistrée</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const formData = JSON.parse(savedData);
+            const lastUpdated = new Date(formData.lastUpdated).toLocaleString('fr-FR');
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td class="px-4 py-3 font-medium">Législations et mesures</td>
+                    <td class="px-4 py-3">${formData.legislations.length} entrée(s)</td>
+                    <td class="px-4 py-3">
+                        <button onclick="viewSectionData('legislations')" class="text-blue-500 hover:text-blue-700 mr-3">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Formations et ateliers</td>
+                    <td class="px-4 py-3">${formData.trainings.length} entrée(s)</td>
+                    <td class="px-4 py-3">
+                        <button onclick="viewSectionData('trainings')" class="text-blue-500 hover:text-blue-700 mr-3">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Sensibilisation et plaidoyer</td>
+                    <td class="px-4 py-3">${formData.awareness.length} entrée(s)</td>
+                    <td class="px-4 py-3">
+                        <button onclick="viewSectionData('awareness')" class="text-blue-500 hover:text-blue-700 mr-3">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Infractions enregistrées</td>
+                    <td class="px-4 py-3">${formData.infractions.length} entrée(s)</td>
+                    <td class="px-4 py-3">
+                        <button onclick="viewSectionData('infractions')" class="text-blue-500 hover:text-blue-700 mr-3">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Enquêtes et poursuites</td>
+                    <td class="px-4 py-3">${formData.investigations.length} entrée(s)</td>
+                    <td class="px-4 py-3">
+                        <button onclick="viewSectionData('investigations')" class="text-blue-500 hover:text-blue-700 mr-3">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Coopération internationale</td>
+                    <td class="px-4 py-3">${formData.cooperation.length} entrée(s)</td>
+                    <td class="px-4 py-3">
+                        <button onclick="viewSectionData('cooperation')" class="text-blue-500 hover:text-blue-700 mr-3">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Assistance technique</td>
+                    <td class="px-4 py-3">${formData.assistance.length} entrée(s)</td>
+                    <td class="px-4 py-3">
+                        <button onclick="viewSectionData('assistance')" class="text-blue-500 hover:text-blue-700 mr-3">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    </td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td colspan="3" class="px-4 py-3 text-sm text-gray-500">
+                        Dernière mise à jour: ${lastUpdated}
+                    </td>
+                </tr>
+            `;
+        }
+
+        function viewSectionData(section) {
+            const savedData = localStorage.getItem('cofeidstat-form-data');
+            if (!savedData) return;
+
+            const formData = JSON.parse(savedData);
+            const sectionData = formData[section];
+
+            if (!sectionData || sectionData.length === 0) {
+                alert(`Aucune donnée dans la section ${section}`);
+                return;
+            }
+
+            let message = `Données pour la section: ${section}\n\n`;
+            sectionData.forEach((item, index) => {
+                message += `Entrée ${index + 1}:\n`;
+                Object.keys(item).forEach(key => {
+                    message += `  ${key}: ${item[key]}\n`;
+                });
+                message += '\n';
+            });
+
+            alert(message);
+        }
+
+        function exportData() {
+            const savedData = localStorage.getItem('cofeidstat-form-data');
+            if (!savedData) {
+                alert('Aucune donnée à exporter.');
+                return;
+            }
+
+            const formData = JSON.parse(savedData);
+            const dataStr = JSON.stringify(formData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+
+            const exportFileDefaultName = `cofeidstat-donnees-${new Date().toISOString().slice(0, 10)}.json`;
+
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+
+            showNotification('Données exportées avec succès!', 'success');
+        }
+
+        function clearAllData() {
+            if (confirm('Êtes-vous sûr de vouloir effacer toutes les données? Cette action est irréversible.')) {
+                localStorage.removeItem('cofeidstat-form-data');
+
+                // Clear all tables
+                document.querySelectorAll('tbody').forEach(tbody => {
+                    tbody.innerHTML = '';
+                });
+
+                // Add initial rows back
+                addLegislationRow();
+                addTrainingRow();
+                addAwarenessRow();
+                selectInfraction('Blanchiment de capitaux');
+                selectInfraction('Fraude');
+                selectDomain('Nombre total d\'Enquêtes ouvertes pour BC/FT');
+                selectDomain('Nombre de condamnations pour BC/FT');
+                addCooperationRow();
+                addAssistanceRow();
+
+                updateSavedDataDisplay();
+                showNotification('Toutes les données ont été effacées.', 'info');
+            }
+        }
+
+        function saveForm() {
+            saveFormData();
+            showNotification('Formulaire enregistré avec succès!', 'success');
+        }
+
+        function showNotification(message, type) {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification fixed top-4 right-4 px-6 py-3 rounded-md shadow-lg text-white z-50 ${type === 'success' ? 'bg-green-500' : 'bg-blue-500'}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
